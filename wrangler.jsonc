@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arriba-auslastung",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Alle 5 Minuten einen Messpunkt holen (Cron läuft in UTC, ist hier egal).
+  "triggers": { "crons": ["*/5 * * * *"] },
+
+  // Dashboard aus public/; alles, was dort nicht liegt (/api/*), geht an den Worker.
+  "assets": { "directory": "./public" },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "arriba-auslastung",
+      // Keine database_id nötig: Wrangler legt die Datenbank beim ersten
+      // Deploy automatisch an und findet sie danach über den Namen.
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 }
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arriba Auslastung – wann ist es am leersten?</title>
+  <meta name="description" content="Eigene Statistik zur Besucherauslastung im Arriba Erlebnisbad: welcher Tag und welche Uhrzeit am ruhigsten sind.">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>Arriba Erlebnisbad · Auslastung</h1>
+      <p class="sub">Eigene Statistik aus Messungen alle 5 Minuten. Quelle: die
+        <a href="https://arriba-erlebnisbad.de/besucherauslastung/" rel="noopener">Besucherauslastung auf arriba-erlebnisbad.de</a>.</p>
+    </header>
+
+    <section class="live" id="live" aria-live="polite" aria-label="Aktuelle Auslastung"></section>
+
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="Bereich" id="areaSeg">
+        <button type="button" role="radio" data-area="10001" aria-checked="true">Erlebnisbad</button>
+        <button type="button" role="radio" data-area="10002" aria-checked="false">Sauna</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Zeitraum der Statistik" id="rangeSeg">
+        <button type="button" role="radio" data-weeks="4" aria-checked="false">4 Wochen</button>
+        <button type="button" role="radio" data-weeks="8" aria-checked="true">8 Wochen</button>
+        <button type="button" role="radio" data-weeks="26" aria-checked="false">6 Monate</button>
+        <button type="button" role="radio" data-weeks="0" aria-checked="false">Alles</button>
+      </div>
+    </div>
+
+    <p class="coverage" id="coverage">Lade Daten …</p>
+
+    <section class="card">
+      <h2>Wann am besten hin?</h2>
+      <p class="hint">Ruhigster 2-Stunden-Zeitraum je Wochentag, sortiert nach durchschnittlicher Auslastung in Prozent der Kapazität.</p>
+      <ol class="reco" id="reco"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Auslastung nach Wochentag und Uhrzeit</h2>
+      <p class="hint">Durchschnitt je Stunde in Prozent der Kapazität. Grau heißt geschlossen oder noch keine Daten.</p>
+      <div class="heat" id="heat"></div>
+      <div class="heat-legend" id="heatLegend"></div>
+      <details class="tableview">
+        <summary>Als Tabelle anzeigen</summary>
+        <div class="tablewrap" id="heatTable"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="todayTitle">Heute im Vergleich</h2>
+        <div class="legend" id="todayLegend"></div>
+      </div>
+      <div class="chart" id="todayChart"></div>
+    </section>
+
+    <footer class="foot">
+      Inoffizielle Auswertung, nicht vom Arriba. Ferien, Feiertage und Wetter sind nicht herausgerechnet.
+      Stunden, in denen der Zähler 0 zeigt, gelten als geschlossen.
+    </footer>
+  </main>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+</body>
+</html>
